@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce7">
+<title>A Little Piece of My Heart ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--pink:#f4b8cc;--rose:#c86f91;--ink:#75485a;--paper:#fffaf5;--lav:#e9dff6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(circle at 15% 10%,#fff3f6 0 10%,transparent 32%),radial-gradient(circle at 85% 85%,#eee7fb 0 8%,transparent 30%),linear-gradient(135deg,#f9dce7,#f7eaf0 48%,#eee5f8);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#c987a1 .7px,transparent .7px);background-size:18px 18px}
+main{width:min(720px,92vw);margin:0 auto;padding:28px 0 48px;position:relative}
+.topline{text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#a86e86}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(2.3rem,8vw,4.3rem);line-height:1.05;margin:12px 0;color:#a65377}
+.subtitle{text-align:center;line-height:1.7;margin:0 auto 24px;max-width:430px;color:#95687b}
+.cover,.paper,.endcard{background:var(--paper);border:1px solid #f0d4df;border-radius:22px;box-shadow:0 18px 50px #a45b7820;position:relative;overflow:hidden}
+.cover{padding:34px 22px 30px;text-align:center}
+.tape{position:absolute;width:100px;height:27px;background:#f3c8d7b8;top:12px;left:50%;transform:translateX(-50%) rotate(-4deg);border-left:1px dashed #fff8;border-right:1px dashed #fff8}
+.sticker{position:absolute;font-size:27px;filter:drop-shadow(0 3px 2px #c67d9630)}
+.s1{top:22px;left:18px}.s2{top:20px;right:20px}.s3{bottom:20px;left:23px}.s4{bottom:18px;right:25px}
+.envelope-wrap{margin:28px auto 18px;width:min(270px,75vw);height:178px;position:relative;cursor:pointer;perspective:800px}
+.envelope{position:absolute;inset:22px 0 0;background:#f4bfd0;border-radius:10px;box-shadow:0 9px 18px #b56b8725;overflow:hidden}
+.envelope:before,.envelope:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.envelope:before{left:0;border-width:90px 135px 0;border-color:#f8d4df transparent transparent}
+.envelope:after{right:0;border-width:0 135px 90px;border-color:transparent #edacc2 transparent transparent}
+.flap{position:absolute;top:22px;left:0;width:0;height:0;border-left:135px solid transparent;border-right:135px solid transparent;border-top:95px solid #eaa3ba;transform-origin:top;transition:transform .7s;z-index:3;filter:drop-shadow(0 3px 2px #bb718e30)}
+.seal{position:absolute;z-index:4;top:86px;left:50%;transform:translateX(-50%);width:42px;height:42px;border-radius:50%;background:#c96f91;color:white;display:grid;place-items:center;font-size:22px;box-shadow:0 3px 8px #99506c50;transition:.3s}
+.letter-peek{position:absolute;z-index:2;left:20px;right:20px;top:0;height:130px;background:#fffaf5;border-radius:7px;transition:transform .7s;box-shadow:0 0 8px #9c617020}
+.letter-peek:after{content:"for my mahal ♡";font-family:Pacifico,cursive;color:#bd6e8c;position:absolute;inset:35px 0;text-align:center;font-size:19px}
+.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-wrap.open .letter-peek{transform:translateY(-55px)}
+.envelope-wrap.open .seal{opacity:0;transform:translate(-50%,-15px) scale(.7)}
+.tap{font-size:.85rem;color:#a76d85;margin:5px 0 0}
+button{border:0;border-radius:999px;padding:13px 22px;background:#c96f91;color:white;font:600 .95rem 'DM Sans';cursor:pointer;box-shadow:0 7px 16px #c96f9135;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-2px);background:#b95f83}
+button:focus-visible{outline:3px solid #8f4d6a;outline-offset:3px}
+.hidden{display:none!important}
+.page{margin-top:22px;animation:rise .65s cubic-bezier(.2,.75,.25,1) both}
+/* Letter unroll: the paper slides out of the envelope, then gently unfurls. */
+#letterPage{perspective:1100px}
+#letterPage .paper{transform-origin:top center;animation:unroll 1.35s cubic-bezier(.2,.8,.2,1) both;clip-path:inset(0 0 100% 0 round 22px);animation:unroll-clip 1.55s cubic-bezier(.18,.78,.22,1) both,unroll-settle 1.55s cubic-bezier(.18,.78,.22,1) both}
+@keyframes unroll-clip{0%{clip-path:inset(0 0 100% 0 round 22px);transform:translateY(-26px) scaleY(.12)}55%{clip-path:inset(0 0 36% 0 round 22px);transform:translateY(0) scaleY(.72)}100%{clip-path:inset(0 0 0 0 round 22px);transform:translateY(0) scaleY(1)}}
+@keyframes unroll-settle{0%,75%{box-shadow:0 5px 12px #a45b7810}100%{box-shadow:0 18px 50px #a45b7820}}
+.paper{will-change:transform,clip-path}
+.reading-track{height:4px;background:#f4dce5;border-radius:10px;margin:0 0 22px;overflow:hidden}.reading-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#d989a7,#bca4dd);border-radius:10px;transition:width .12s linear}
+.paper:after{content:"";position:absolute;top:0;left:0;right:0;height:42px;background:linear-gradient(#e9b9ca55,transparent);pointer-events:none;opacity:.55}
+.envelope-wrap{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.envelope-wrap.open{transform:translateY(8px) scale(.97)}
+.envelope-wrap.open .letter-peek{transform:translateY(-76px) scale(1.03)}
+.envelope-wrap.open .flap{transform:rotateX(180deg)}
+button{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,box-shadow .25s}
+button:active{transform:scale(.97)}
+.note{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background .35s}
+.note:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 9px 20px #a45b7818}
+.note.revealed{animation:note-pop .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes note-pop{0%{transform:scale(.94) rotate(2deg)}65%{transform:scale(1.025) rotate(-1deg)}100%{transform:scale(1) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){#letterPage .paper{animation:none;clip-path:none;transform:none}}
+.paper{padding:clamp(24px,6vw,48px);background:repeating-linear-gradient(0deg,#fffaf5,#fffaf5 31px,#f8edf0 32px);line-height:1.9}
+.paper:before{content:"";position:absolute;left:25px;top:0;bottom:0;border-left:1px solid #f1cbd8}
+.paper h2{text-align:center;font-size:2rem;color:#a65377;margin:4px 0 8px}
+.eyebrow{text-align:center;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:#b17b91}
+.letter-text{white-space:pre-line;font-family:'Playfair Display',serif;font-size:1.08rem;color:#775365;line-height:2}
+.signature{font-family:Pacifico,cursive;color:#b65e82;font-size:1.45rem;text-align:right;margin-top:20px}
+.note-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:18px 0}
+.note{min-height:112px;padding:18px 14px;background:#fff0f5;border:1px dashed #e8b6c9;border-radius:13px;text-align:center;display:grid;place-items:center;cursor:pointer;transition:.25s}
+.note:nth-child(2n){background:#f2edfb;border-color:#d5c6e9}
+.note span{font-family:'Playfair Display',serif;font-size:1.05rem}
+.note small{display:block;color:#aa7890;margin-top:5px}
+.note.revealed{background:#fffaf5;transform:rotate(-1deg)}
+.note.revealed small{font-size:.88rem;line-height:1.5;color:#80566b}
+.endcard{text-align:center;padding:34px 24px;background:linear-gradient(145deg,#fffaf5,#fff0f5)}
+.endcard h2{font-size:2rem;color:#a65377}
+.endline{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem;line-height:1.8}
+.nav{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.nav button{font-size:.83rem;padding:11px 17px}
+.nav .secondary{background:#fff8fb;color:#a65377;border:1px solid #eac3d2;box-shadow:none}
+.footer{text-align:center;color:#a87b8e;font-size:.78rem;margin-top:26px}
+.heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 5s linear forwards;z-index:5}
+@keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:480px){main{padding-top:22px}.cover{padding:32px 15px 25px}.paper:before{left:13px}.letter-text{font-size:1rem}.note-grid{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline">a little something, made with love ♡</div>
+  <header style="text-align:center">
+    <h1>A Little Piece<br>of My Heart</h1>
+    <p class="subtitle">A tiny scrapbook for my favorite person.<br>Happy Monthsary, mahal. ♡</p>
+  </header>
+
+  <section class="cover" id="cover">
+    <div class="tape"></div><span class="sticker s1">🎀</span><span class="sticker s2">✿</span><span class="sticker s3">♡</span><span class="sticker s4">🧸</span>
+    <div style="font-family:Pacifico,cursive;color:#b65e82;font-size:1.35rem;margin-top:5px">To my mahal</div>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the envelope">
+      <div class="letter-peek"></div><div class="envelope"></div><div class="flap"></div><div class="seal">♡</div>
+    </div>
+    <p class="tap">tap the envelope to open your letter</p>
+    <button id="openBtn" style="margin-top:16px">Open my letter ♡</button>
+  </section>
+
+  <section class="page hidden" id="letterPage">
+    <article class="paper">
+      <div class="reading-track" aria-hidden="true"><span id="readingProgress"></span></div><div class="eyebrow"> december 15 · just for you </div>
+      <h2>Happy Monthsary, mahal ♡</h2>
+      <div class="letter-text">Hi, mahal. ♡
+
+I wish I could be beside you right now, telling you all of these things personally instead of through a screen. I wish I could see your smile while reading this, hear your voice, and remind you how much you mean to me. But for now, this little corner of the internet is my way of giving you something special, something made with all the love I have for you.
+
+Mahal, sometimes I still find it amazing how someone who is miles away can become such an important part of my everyday life. We haven't met in person yet. We haven't held hands, shared a hug, gone on dates, or made those little memories that other couples get to experience together. But despite all that distance, you've given me so many reasons to be happy.
+
+I treasure our conversations, our random moments, our silly jokes, our little arguments, and even those ordinary days when we don't really have anything special to talk about. Because at the end of the day, it's you I'm talking to, and that alone makes those moments meaningful to me.
+
+I want you to know that I appreciate you. I appreciate your time, your patience, your effort, and every little thing you do to make me feel loved. I know we both have responsibilities, busy days, and moments when things aren't always easy. But thank you for still making space for me in your life.
+
+I'm sorry for the times I fall short, for the moments I don't find the right words, and for the times I might unintentionally make you feel otherwise. I'm still learning how to love you better, how to understand you more, and how to become someone you can feel safe and comfortable with.
+
+I don't want you to think that distance makes you any less important to me. If anything, it reminds me how much I look forward to the simple things we'll hopefully experience together someday.
+
+I look forward to the day when I won't have to say goodnight through a screen. The day when we can finally spend time together without worrying about internet connections or time apart. The day when our conversations can turn into actual moments beside each other.
+
+Until then, let's continue making memories in the ways we can. Let's continue growing, understanding each other, supporting one another, and choosing to make this relationship something beautiful.
+
+Mahal, please never forget that you're appreciated, you're valued, and you're loved. You don't have to be perfect. You don't have to be happy all the time. I want us to be able to share both our good days and our difficult ones.
+
+Thank you for being part of my life. Thank you for being you. And thank you for giving me another month filled with memories that I'll always treasure.
+
+Happy December 15, mahal.
+
+This is just a little digital letter, but behind every word is someone who genuinely looks forward to more days, more months, more memories, and hopefully a lifetime of little moments with you.
+
+I love you, mahal. More than this little letter could ever fit. ♡</div>
+      <div class="signature">Always yours ♡</div>
+    </article>
+    <div class="nav"><button id="toNotes">A few little notes →</button></div>
+  </section>
+
+  <section class="page hidden" id="notesPage">
+    <article class="paper">
+      <div class="eyebrow">little things i want you to remember</div>
+      <h2>Open a little note ♡</h2>
+      <p style="text-align:center;margin:0 0 15px">Tap each paper to find a tiny reminder from me.</p>
+      <div class="note-grid">
+        <div class="note" tabindex="0" data-message="You make ordinary days feel a little more special just by being part of them."><div><span>♡ A reminder</span><small>tap to open</small></div></div>
+        <div class="note" tabindex="0" data-message="Even on busy days, I hope you remember that you are appreciated and cared for."><div><span>🎀 For a busy day</span><small>tap to open</small></div></div>
+        <div class="note" tabindex="0" data-message="I may not be beside you yet, but I'm always looking forward to the day we finally meet."><div><span>🌷 Someday</span><small>tap to open</small></div></div>
+        <div class="note" tabindex="0" data-message="You don't have to have everything figured out. Just be yourself, mahal. That's already someone worth celebrating."><div><span>🧸 Just because</span><small>tap to open</small></div></div>
+      </div>
+      <div class="nav"><button id="toEnd">One last thing →</button></div>
+    </article>
+  </section>
+
+  <section class="page hidden" id="endPage">
+    <div class="endcard">
+      <div style="font-size:2.2rem">🌷 🎀 ♡</div>
+      <h2>Until we meet, mahal</h2>
+      <p class="endline">“We haven't shared the same place yet, but I hope we get to share so many tomorrows.”</p>
+      <p>Until then, here's a little reminder that you're someone very special to me.</p>
+      <div style="font-family:Pacifico,cursive;color:#b65e82;font-size:1.5rem;margin:22px 0">I love you, mahal. ♡</div>
+      <button id="again">Read it again ♡</button>
+    </div>
+  </section>
+  <div class="footer">made with lots of love · december 15 ♡</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function show(id){['letterPage','notesPage','endPage'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');$(id).scrollIntoView({behavior:'smooth',block:'start'});sprinkle();}
+function openLetter(){ if($('envelope').classList.contains('open'))return; $('envelope').classList.add('open'); $('openBtn').disabled=true; $('openBtn').textContent='Unfolding your letter…'; setTimeout(()=>{show('letterPage');$('openBtn').disabled=false;$('openBtn').textContent='Open my letter ♡';},780);}
+$('openBtn').addEventListener('click',openLetter);
+$('envelope').addEventListener('click',openLetter);
+$('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+$('toNotes').onclick=()=>show('notesPage');$('toEnd').onclick=()=>show('endPage');
+$('again').onclick=()=>{ $('envelope').classList.remove('open');$('letterPage').classList.add('hidden');$('notesPage').classList.add('hidden');$('endPage').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});};
+function reveal(el){if(el.classList.contains('revealed'))return;el.classList.add('revealed');el.innerHTML='<div><span>♡</span><small>'+el.dataset.message+'</small></div>';sprinkle();}
+document.querySelectorAll('.note').forEach(el=>{el.addEventListener('click',()=>reveal(el));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(el);}})});
+const letterPaper=document.querySelector('#letterPage .paper');
+window.addEventListener('scroll',()=>{if(!$('letterPage').classList.contains('hidden')&&letterPaper){const r=letterPaper.getBoundingClientRect();const total=letterPaper.offsetHeight-window.innerHeight;const progress=Math.max(0,Math.min(1,(-r.top+80)/Math.max(1,total+80)));$('readingProgress').style.width=(progress*100)+'%';}} ,{passive:true});
+function sprinkle(){for(let i=0;i<9;i++){const h=document.createElement('div');h.className='heart';h.textContent=['♡','✿','♥','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*17)+'px';h.style.color=['#d77f9e','#c6a5df','#e9a9bf'][Math.floor(Math.random()*3)];h.style.animationDuration=(3.5+Math.random()*2)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);}}
+</script>
+</body>
+</html>
